@@ -1,7 +1,7 @@
 import "./styles/styles.css";
 import { useState } from "react";
 import { addDoc, collection } from "firebase/firestore";
-import { db } from "./api/key"; 
+import { db } from "./api/key";
 
 function CadastraPost({ fechar }) {
 
@@ -37,34 +37,32 @@ function CadastraPost({ fechar }) {
 
       <div className="cadastraPost">
 
-        <div>
-
-          <button
-            className="botaoFechar"
-            onClick={() => fechar(false)}
-          >
-
-            <p
-              style={{
-                color: "red",
-                fontFamily: "arial",
-                fontWeight: "bold",
-                fontSize: "40px"
-              }}
-            >
-              X
-            </p>
-
-          </button>
-
+        <button
+          className="botaoFechar"
+          onClick={() => fechar(false)}
+        >
           <p
-            className="titulo"
-            style={{color: "black", marginTop: "-70px"}}
+            style={{
+              color: "red",
+              fontFamily: "Arial",
+              fontWeight: "bold",
+              fontSize: "40px",
+              margin: 0
+            }}
           >
-            FAÇA UM POST
+            X
           </p>
+        </button>
 
-        </div>
+        <p
+          className="titulo"
+          style={{
+            color: "black",
+            marginTop: "20px"
+          }}
+        >
+          FAÇA UM POST
+        </p>
 
         <input
           type="text"
@@ -73,15 +71,17 @@ function CadastraPost({ fechar }) {
           placeholder="Título"
         />
 
-        <input
-          type="text"
+        <textarea
+          className="inputConteudo"
           value={conteudoPost}
           onChange={(e) => setConteudoPost(e.target.value)}
           placeholder="Conteúdo"
         />
 
         <button onClick={cadastrarPost}>
-          <p>Postar</p>
+          <p className="textoBotao">
+            Postar
+          </p>
         </button>
 
       </div>
